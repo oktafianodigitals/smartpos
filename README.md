@@ -1,11 +1,94 @@
 # SmartPos — Pembukuan Keuangan
 
-**App ID:** `com.fiano.smartpos`  
-**Version:** 1.0.0  
+**App ID:** `com.fiano.smartpos`
+**Version:** 1.0.0
 **Author:** Fiano <oktafiano.digitals@gmail.com>
 
-Aplikasi pembukuan keuangan pribadi/usaha berbasis Apache Cordova (HTML5 + CSS3 + Vanilla JS).  
+Aplikasi pembukuan keuangan pribadi/usaha berbasis Apache Cordova (HTML5 + CSS3 + Vanilla JS).
 Mendukung multi-platform: Android/iOS (portrait) dan Desktop/Browser (landscape).
+
+---
+
+## 🚀 Quick Start
+
+Ikuti langkah-langkah ini untuk menjalankan SmartPos dari awal.
+
+### 1. Install prasyarat
+
+```bash
+npm install -g cordova
+```
+
+Pastikan Node.js sudah terpasang, lalu cek versi Cordova:
+
+```bash
+cordova --version
+```
+
+### 2. Masuk ke folder proyek & install dependency
+
+```bash
+cd smartpos
+npm install
+```
+
+### 3. Tambahkan platform yang dibutuhkan
+
+```bash
+cordova platform add browser
+cordova platform add android
+cordova platform add ios      # opsional, khusus macOS
+```
+
+### 4. Install plugin wajib
+
+```bash
+cordova plugin add cordova-plugin-file
+cordova plugin add cordova-sqlite-storage
+cordova plugin add cordova-plugin-statusbar
+cordova plugin add cordova-plugin-splashscreen
+```
+
+### 5. Jalankan aplikasi
+
+**Di browser (paling cepat untuk development):**
+
+```bash
+cordova run browser
+```
+
+**Build APK Android:**
+
+```bash
+cordova build android
+# Hasil APK: platforms/android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+**Build iOS (khusus macOS):**
+
+```bash
+cordova build ios
+```
+
+> ⚠️ **Khusus Windows + Android:** setelah `cordova platform add android`, `compileSdkVersion` perlu di-patch ke 36 sebelum build. Gunakan salah satu cara di bawah agar tidak perlu melakukannya manual.
+
+### 6. (Windows) Build otomatis satu langkah
+
+Daripada mengulang langkah 3–5 satu per satu, jalankan script berikut dari folder `smartpos`:
+
+```powershell
+.\setup.ps1
+```
+
+Script ini akan: membersihkan `platforms/` & `plugins/` lama → menambah platform Android → install plugin → patch `compileSdkVersion` ke 36 → build APK → menjalankan aplikasi di device/emulator.
+
+Jika hanya butuh patch `compileSdkVersion` tanpa clean build penuh:
+
+```powershell
+.\patch-compilesdk.ps1
+```
+
+✅ Selesai — aplikasi siap dijalankan. Lanjutkan ke bagian di bawah untuk memahami fitur, struktur proyek, dan detail teknis lainnya.
 
 ---
 
@@ -39,6 +122,8 @@ Mendukung multi-platform: Android/iOS (portrait) dan Desktop/Browser (landscape)
 smartpos/
 ├── config.xml                    ← Konfigurasi Cordova
 ├── package.json
+├── setup.ps1                     ← Windows: clean build otomatis
+├── patch-compilesdk.ps1          ← Windows: patch compileSdkVersion saja
 └── www/
     ├── index.html                ← App shell
     ├── css/
@@ -62,60 +147,13 @@ smartpos/
 
 ---
 
-## Setup & Build
-
-### Prasyarat
-
-```bash
-npm install -g cordova
-```
-
-### Instalasi
-
-```bash
-cd smartpos
-npm install
-
-# Tambah platform
-cordova platform add android
-cordova platform add ios
-cordova platform add browser
-
-# Tambah plugin
-cordova plugin add cordova-plugin-file
-cordova plugin add cordova-plugin-sqlite-storage
-cordova plugin add cordova-plugin-statusbar
-cordova plugin add cordova-plugin-splashscreen
-```
-
-### Jalankan di Browser
-
-```bash
-cordova run browser
-```
-
-### Build Android
-
-```bash
-cordova build android
-# APK: platforms/android/app/build/outputs/apk/debug/app-debug.apk
-```
-
-### Build iOS
-
-```bash
-cordova build ios
-```
-
----
-
 ## Lokasi File Export (Android)
 
 ```
 /Android/Media/com.fiano.smartpos/files/SmartPos_Export_YYYYMMDD_HHmmss.xlsx
 ```
 
-File dapat diakses dari File Manager Android di folder:  
+File dapat diakses dari File Manager Android di folder:
 `Internal Storage → Android → Media → com.fiano.smartpos → files`
 
 ---
