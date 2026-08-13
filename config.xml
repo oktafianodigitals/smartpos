@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget id="com.fiano.smartpos" version="1.0.0"
+    xmlns="http://www.w3.org/ns/widgets"
+    xmlns:cdv="http://cordova.apache.org/ns/1.0"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <name>SmartPos</name>
+  <description>SmartPos — Pembukuan Keuangan Pribadi &amp; Usaha</description>
+  <author email="oktafiano.digitals@gmail.com" href="https://github.com/fiano">Fiano</author>
+
+  <content src="index.html" />
+
+  <access origin="*" />
+  <allow-intent href="http://*/*" />
+  <allow-intent href="https://*/*" />
+  <allow-intent href="tel:*" />
+  <allow-intent href="sms:*" />
+  <allow-intent href="mailto:*" />
+  <allow-intent href="geo:*" />
+
+  <preference name="loglevel" value="DEBUG" />
+  <preference name="DisallowOverscroll" value="true" />
+  <preference name="android-minSdkVersion" value="24" />
+  <preference name="android-targetSdkVersion" value="34" />
+  <preference name="Fullscreen" value="false" />
+  <preference name="Orientation" value="default" />
+  <preference name="BackupWebStorage" value="none" />
+  <preference name="ScrollEnabled" value="false" />
+  <preference name="KeyboardDisplayRequiresUserAction" value="false" />
+  
+  <preference name="AndroidWindowSplashScreenAnimatedIcon"
+            value="res/android/splash/drawable-xxxhdpi/splash.png" />
+  <preference name="AndroidWindowSplashScreenBackground" value="#1f1f1f" />
+  <preference name="AndroidWindowSplashScreenAnimationDuration" value="1000" />
+
+  <!-- Android Permissions -->
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+  <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+  <uses-permission android:name="android.permission.INTERNET" />
+
+  <platform name="android">
+    <allow-intent href="market:*" />
+    <preference name="android-minSdkVersion" value="24" />
+    <preference name="android-targetSdkVersion" value="34" />
+    <preference name="android-compileSdkVersion" value="36" />
+    <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
+      <application android:requestLegacyExternalStorage="true" />
+    </edit-config>
+    <resource-file src="res/android/xml/file_paths.xml" target="app/src/main/res/xml/file_paths.xml" />
+    <icon src="res/android/icon/mipmap-mdpi/icon.png"     density="mdpi" />
+    <icon src="res/android/icon/mipmap-hdpi/icon.png"     density="hdpi" />
+    <icon src="res/android/icon/mipmap-xhdpi/icon.png"    density="xhdpi" />
+    <icon src="res/android/icon/mipmap-xxhdpi/icon.png"   density="xxhdpi" />
+    <icon src="res/android/icon/mipmap-xxxhdpi/icon.png"  density="xxxhdpi" />
+  </platform>
+
+  <platform name="ios">
+    <allow-intent href="itms:*" />
+    <allow-intent href="itms-apps:*" />
+  </platform>
+
+  <!-- Plugins -->
+  <plugin name="cordova-plugin-file" spec="^8.0.0" />
+  <plugin name="cordova-sqlite-storage" spec="^7.0.0" />
+
+</widget>

@@ -1,0 +1,132 @@
+/* ========================================================
+   SmartPos — responsive.css
+   Responsive Layout (Mobile-first)
+   ======================================================== */
+
+/* ── Mobile (default ≤ 768px portrait) ── */
+.sidebar   { display: none; }
+.topbar    { display: flex; }
+.bottom-nav { display: flex; }
+
+#page-container {
+  padding-bottom: var(--bottom-nav-height);
+}
+
+/* ── Desktop (≥ 769px landscape) ── */
+@media (min-width: 769px) {
+  .sidebar    { display: flex; }
+  .topbar     { display: none; }
+  .bottom-nav { display: none; }
+
+  #page-container {
+    padding-bottom: 0;
+  }
+
+  #toast-container {
+    bottom: 24px;
+    right: 24px;
+    left: auto;
+    transform: none;
+    width: 360px;
+  }
+
+  /* Widen summary grids */
+  .summary-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .laporan-summary {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Charts side by side */
+  .charts-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+  }
+
+  /* Content max width */
+  .page {
+    max-width: 1200px;
+    padding: 24px 28px;
+  }
+
+  /* Table no scroll needed */
+  .table-wrap .data-table { min-width: unset; }
+
+  /* Filter bar no wrap */
+  .filter-bar { flex-wrap: nowrap; }
+
+  /* Sidebar nav scroll */
+  .sidebar::-webkit-scrollbar { width: 3px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--color-border); }
+
+  /* Page container full height */
+  #main-content {
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+/* ── Tablet (769–1024px) ── */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .laporan-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Large Desktop (≥ 1280px) ── */
+@media (min-width: 1280px) {
+  :root {
+    --sidebar-width: 260px;
+    --content-padding: 28px;
+  }
+  .page {
+    padding: 28px 36px;
+  }
+}
+
+/* ── Safe Area (iOS notch) ── */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .bottom-nav {
+    padding-bottom: max(env(safe-area-inset-bottom), 4px);
+    height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  }
+  :root {
+    --bottom-nav-height: calc(64px + env(safe-area-inset-bottom));
+  }
+  #page-container {
+    padding-bottom: var(--bottom-nav-height);
+  }
+}
+
+/* ── Portrait Specifics ── */
+@media (orientation: portrait) {
+  .filter-bar { flex-wrap: wrap; }
+  .period-tabs { gap: 5px; }
+  .period-tab { font-size: 11px; padding: 5px 10px; }
+}
+
+/* ── Dark Mode prefer ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --color-surface  : #1E1E1E;
+    --color-bg       : #121212;
+    --color-text     : #F5F5F5;
+    --color-muted    : #9E9E9E;
+    --color-border   : #333333;
+  }
+}
+
+/* ── Small phones ── */
+@media (max-width: 360px) {
+  .summary-card { padding: 12px 10px; }
+  .summary-value { font-size: 15px; }
+  .type-toggle-btn { font-size: 13px; padding: 10px 4px; }
+}

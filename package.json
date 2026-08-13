@@ -1,0 +1,32 @@
+{
+  "name": "smartpos",
+  "displayName": "SmartPos",
+  "version": "1.0.0",
+  "description": "SmartPos — Pembukuan Keuangan Pribadi & Usaha",
+  "author": "Fiano <oktafiano.digitals@gmail.com>",
+  "homepage": "",
+  "scripts": {
+    "build-android": "cordova build android",
+    "build-ios": "cordova build ios",
+    "run-android": "cordova run android",
+    "run-browser": "cordova run browser",
+    "serve": "cordova serve"
+  },
+  "devDependencies": {
+    "cordova": "^12.0.0",
+    "cordova-android": "^15.0.0",
+    "cordova-browser": "^7.0.0",
+    "cordova-plugin-file": "^8.1.3",
+    "cordova-sqlite-storage": "^7.0.0"
+  },
+  "cordova": {
+    "platforms": [
+      "browser",
+      "android"
+    ],
+    "plugins": {
+      "cordova-plugin-file": {},
+      "cordova-sqlite-storage": {}
+    }
+  }
+}
